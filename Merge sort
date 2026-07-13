@@ -1,0 +1,57 @@
+class Solution {
+    public int[] sortArray(int[] nums) {
+        merge(nums,0,nums.length-1);
+        return nums;
+    }
+
+    static void merge(int []arr,int low,int high){
+        if(low==high)return;
+
+       int mid=(low+high)/2;  //find mid to split array in two halves
+        merge(arr,low,mid);   //sort left half
+        merge(arr,mid+1,high); //sort right half
+        mergeArrays(arr,mid,high,low); //merge two  sorted  halves
+
+    }
+
+    private static void mergeArrays(int []arr,int mid,int high,int low){
+        int[] temp=new int [high-low+1];// Temporary array to hold the merged, sorted elements
+        int left=low;  //pointer for left half
+        int right=mid+1; //pointer for right half
+        int k=0;   //pointer for temp
+
+
+        // compare elements from both halves and pick the smaller one each time
+        while(left<= mid && right<=high){
+            if(arr[left] <=arr[right]){
+                temp[k]=arr[left];
+                left++;
+            }
+            else{
+                 temp[k]=arr[right];
+                right++;
+            }
+            k++;
+        }
+
+        //If left half still has leftover elements, copy them all
+        while(left<=mid){
+            temp[k]=arr[left];
+            left++;
+            k++;
+        }
+
+        //If right half still has leftover elements, copy them all
+        while(right<=high){
+             temp[k]=arr[right];
+            right++;
+            k++;
+        }
+  
+        // copy the fully merged and sorted 'temp' array back into the original array
+        for(int i=low;i<=high;i++){
+            arr[i]=temp[i-low];
+        }
+
+    }
+}
